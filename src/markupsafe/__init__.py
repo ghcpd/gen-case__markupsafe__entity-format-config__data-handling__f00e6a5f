@@ -13,10 +13,7 @@ except ImportError:
 
     _using_speedups = False
 
-# Prefer readable named entities (&quot;/&apos;) when the C extension
-# provides the base escaping, as the overhead of entity normalization
-# is negligible relative to the C backend performance.
-_entity_format: str = "xml" if _using_speedups else "html"
+_entity_format: str = "html"
 
 if t.TYPE_CHECKING:
     import typing_extensions as te
